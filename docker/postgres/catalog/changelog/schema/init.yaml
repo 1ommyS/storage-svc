@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: init
+      author: i.berezutskiy
+      changes:
+        - sqlFile:
+            path: sql/init.sql
+            relativeToChangelogFile: true
+      rollback:
+        - sqlFile:
+            path: rollback/sql/init.sql
+            relativeToChangeLogFile: true

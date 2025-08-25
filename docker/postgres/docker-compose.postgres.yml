@@ -1,0 +1,79 @@
+﻿services:
+  postgres-db-catalog:
+    container_name: postgresDbCatalog
+    image: postgres:16.0
+    environment:
+      POSTGRES_USER: catalog
+      POSTGRES_PASSWORD: catalog_pass
+      POSTGRES_DB: catalog
+    healthcheck:
+      test: /usr/bin/pg_isready
+      interval: 5s
+      timeout: 10s
+      retries: 120
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres-data-catalog:/var/lib/postgresql/data
+    networks:
+      - shared
+
+  postgres-db-prices:
+    container_name: postgresDbPrices
+    image: postgres:16.0
+    environment:
+      POSTGRES_USER: prices
+      POSTGRES_PASSWORD: prices_pass
+      POSTGRES_DB: prices
+    healthcheck:
+      test: /usr/bin/pg_isready
+      interval: 5s
+      timeout: 10s
+      retries: 120
+    ports:
+      - '6432:5432'
+    volumes:
+      - postgres-data-prices:/var/lib/postgresql/data
+    networks:
+      - shared
+
+  liquibase-migrations-catalog:
+    container_name: catalog-migrations
+    image: liquibase/liquibase:4.29
+    depends_on:
+      - postgres-db-catalog
+    command:
+      - --searchPath=/changelog
+      - --changelog-file=db.changelog-master.yaml
+      - --driver=org.postgresql.Driver
+      - --url=jdbc:postgresql://postgres-db-catalog:5432/catalog
+      - --username=catalog
+      - --password=catalog_pass
+      - update
+    volumes:
+      - ./catalog/changelog:/changelog
+    networks:
+      - shared
+
+  liquibase-migrations-prices:
+    container_name: prices-migrations
+    image: liquibase/liquibase:4.29
+    depends_on:
+      - postgres-db-prices
+    command:
+      - --searchPath=/changelog
+      - --changelog-file=db.changelog-master.yaml
+      - --driver=org.postgresql.Driver
+      - --url=jdbc:postgresql://postgres-db-prices:5432/prices
+      - --username=prices
+      - --password=prices_pass
+      - update
+    volumes:
+      - ./prices/changelog:/changelog
+    networks:
+      - shared
+
+
+volumes:
+  postgres-data-catalog:
+  postgres-data-prices:
