@@ -4,9 +4,11 @@ databaseChangeLog:
       author: i.berezutskiy
       changes:
         - sqlFile:
-            path: sql/init.sql
+            path: sql/init_goods.sql
             relativeToChangelogFile: true
-      rollback:
         - sqlFile:
-            path: rollback/sql/init.sql
-            relativeToChangeLogFile: true
+            path: sql/init_categories.sql
+            relativeToChangelogFile: true
+        - sqlFile:
+            path: sql/init_goods_to_categories.sql
+            relativeToChangelogFile: true

@@ -3,18 +3,20 @@
  */
 package ru.itpark.lessons.storage.generated.jooq.catalog.categories.keys
 
-
 import org.jooq.UniqueKey
 import org.jooq.impl.DSL
 import org.jooq.impl.Internal
-
 import ru.itpark.lessons.storage.generated.jooq.catalog.categories.tables.Categories
 import ru.itpark.lessons.storage.generated.jooq.catalog.categories.tables.records.CategoriesRecord
-
-
 
 // -------------------------------------------------------------------------
 // UNIQUE and PRIMARY KEY definitions
 // -------------------------------------------------------------------------
 
-val CATEGORIES_PKEY: UniqueKey<CategoriesRecord> = Internal.createUniqueKey(Categories.CATEGORIES_, DSL.name("categories_pkey"), arrayOf(Categories.CATEGORIES_.ID), true)
+val CATEGORIES_PKEY: UniqueKey<CategoriesRecord> =
+    Internal.createUniqueKey(
+        Categories.CATEGORIES_,
+        DSL.name("categories_pkey"),
+        arrayOf(Categories.CATEGORIES_.ID),
+        true,
+    )

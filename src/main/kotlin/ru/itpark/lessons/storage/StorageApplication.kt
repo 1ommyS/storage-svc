@@ -7,5 +7,5 @@ import org.springframework.boot.runApplication
 class StorageApplication
 
 fun main(args: Array<String>) {
-	runApplication<StorageApplication>(*args)
+    runApplication<StorageApplication>(*args)
 }

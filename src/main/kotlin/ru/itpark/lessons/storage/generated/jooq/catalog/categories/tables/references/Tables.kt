@@ -3,10 +3,7 @@
  */
 package ru.itpark.lessons.storage.generated.jooq.catalog.categories.tables.references
 
-
 import ru.itpark.lessons.storage.generated.jooq.catalog.categories.tables.Categories
-
-
 
 /**
  * The table <code>categories.categories</code>.

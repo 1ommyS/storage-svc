@@ -3,18 +3,15 @@
  */
 package ru.itpark.lessons.storage.generated.jooq.catalog.goods.keys
 
-
 import org.jooq.UniqueKey
 import org.jooq.impl.DSL
 import org.jooq.impl.Internal
-
 import ru.itpark.lessons.storage.generated.jooq.catalog.goods.tables.Goods
 import ru.itpark.lessons.storage.generated.jooq.catalog.goods.tables.records.GoodsRecord
-
-
 
 // -------------------------------------------------------------------------
 // UNIQUE and PRIMARY KEY definitions
 // -------------------------------------------------------------------------
 
-val GOODS_PKEY: UniqueKey<GoodsRecord> = Internal.createUniqueKey(Goods.GOODS_, DSL.name("goods_pkey"), arrayOf(Goods.GOODS_.ID), true)
+val GOODS_PKEY: UniqueKey<GoodsRecord> =
+    Internal.createUniqueKey(Goods.GOODS_, DSL.name("goods_pkey"), arrayOf(Goods.GOODS_.ID), true)
