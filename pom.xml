@@ -449,13 +449,10 @@
                                             <outputSchemaToDefault>true</outputSchemaToDefault>
                                             <schemata>
                                                 <schema>
-                                                    <inputSchema>goods</inputSchema>
+                                                    <inputSchema>prices</inputSchema>
                                                 </schema>
                                                 <schema>
-                                                    <inputSchema>categories</inputSchema>
-                                                </schema>
-                                                <schema>
-                                                    <inputSchema>goods_to_categories</inputSchema>
+                                                    <inputSchema>information_schema</inputSchema>
                                                 </schema>
                                             </schemata>
                                         </database>

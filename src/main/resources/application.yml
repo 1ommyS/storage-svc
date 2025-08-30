@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    prices:
+      url: jdbc:postgresql://localhost:6432/prices
+      driver-class-name: org.postgresql.Driver
+      username: prices
+      password: prices_pass
+      hikari:
+        maximum-pool-size: 10
+        pool-name: Prices
+        leak-detection-threshold: 30000
+        connection-timeout: 1000
+        read-timeout: 100
+    catalog:
+      url: jdbc:postgresql://localhost:5432/catalog
+      driver-class-name: org.postgresql.Driver
+      username: catalog
+      password: catalog_pass
+      hikari:
+        maximum-pool-size: 10
+        pool-name: Catalog
+        leak-detection-threshold: 30000
+        connection-timeout: 1000
+        read-timeout: 100
