@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package ru.itpark.lessons.storage.generated.proto.categories;
+
+import "model/category.proto";
+
+service CategoryService {
+  rpc GetCategories (ru.itpark.lessons.storage.generated.proto.categories.GetCategoriesRequest) returns (ru.itpark.lessons.storage.generated.proto.categories.GetCategoriesResponse);
+}

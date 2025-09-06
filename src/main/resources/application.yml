@@ -1,4 +1,8 @@
+grpc:
+  server:
+    port: 9090
 spring:
+
   datasource:
     prices:
       url: jdbc:postgresql://localhost:6432/prices
@@ -22,3 +26,5 @@ spring:
         leak-detection-threshold: 30000
         connection-timeout: 1000
         read-timeout: 100
+server:
+  port: 8082

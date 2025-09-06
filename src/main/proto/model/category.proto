@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package ru.itpark.lessons.storage.generated.proto.categories;
+
+option java_multiple_files = true;
+
+// 1) дроби передаем в строках
+// 2) при работе с деньгами юзаем специальные классы типо BigDecimal
+
+message GetCategoriesRequest {
+  optional string category_id = 1;
+}
+
+message Categories {
+  string category_id = 1;
+  string title = 2;
+  string description = 3;
+  optional string imageUrl = 4;
+}
+
+message GetCategoriesResponse {
+   repeated Categories categories = 1;
+}

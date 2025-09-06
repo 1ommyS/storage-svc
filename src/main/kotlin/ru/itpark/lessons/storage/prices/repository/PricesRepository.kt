@@ -4,6 +4,7 @@ import org.jooq.Configuration
 import org.springframework.stereotype.Repository
 import ru.itpark.lessons.storage.generated.jooq.prices.prices.tables.daos.PricesDao
 import ru.itpark.lessons.storage.generated.jooq.prices.prices.tables.pojos.Prices
+import ru.itpark.lessons.storage.generated.jooq.prices.prices.tables.records.PricesRecord
 import ru.itpark.lessons.storage.generated.jooq.prices.prices.tables.references.PRICES_
 import ru.itpark.lessons.storage.prices.repository.partitions.PricesPartitionerService
 import java.util.*
@@ -26,6 +27,19 @@ class PricesRepository(
                 .fetchInto(Prices::class.java)
                 .firstOrNull()
         }
+
+    fun Prices.toDbRecord(): PricesRecord =
+        PricesRecord(
+            goodForeignId,
+            retailerId,
+            warehouseForeignId,
+            basePrice,
+            discount,
+            createdAt,
+            updatedAt,
+            currency,
+            partitionKey,
+        )
 
     fun batchUpsert(prices: List<Prices>) {
         partitioner.withPartition(prices.first().retailerId.toString(), prices.first().warehouseForeignId.toString()) {
